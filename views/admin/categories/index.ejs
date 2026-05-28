@@ -1,0 +1,48 @@
+<%- include("../../partials/header")%> 
+<%- include("../../partials/navbar")%>
+<div class="container">
+  <h2>Categorias</h2>
+
+  <table class="table table-borderled">
+    <a class="btn btn-success" href="/admin/categories/new">Criar nova categoria</a>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Slug</th>
+        <th>Açoes</th>
+      </tr>
+    </thead>
+    <tbody>
+        <% categories.forEach(category => { %>
+            <tr>
+
+                <th><%= category.id %></th>
+                <th><%= category.title %></th>
+                <th><%= category.slug %></th>
+                <th>
+                  <button class="btn btn-warning">Editar</button>
+
+                  <form action="/categories/delete" method="POST" style="display: inline;" onsubmit="confirmarDelete(event, this)">
+                    <input type="hidden" name="id" value="<%= category.id %>">
+                    <button class="btn btn-danger">Deletar</button>
+                  </form>
+                </th>
+                
+            </tr>
+           <% }); %>
+    </tbody>
+
+
+  </table>
+</div>
+<%- include("../../partials/footer")%>
+<script>
+  function confirmarDelete(event, form){
+    event.preventDefault();
+    let decision = confirm("Quer delete essa categoria?");
+    if(decision){
+      form.submit();
+    }
+  }
+</script>

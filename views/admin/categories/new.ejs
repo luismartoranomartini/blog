@@ -1,0 +1,21 @@
+<%- include("../../partials/header")%> <%- include("../../partials/navbar")%>
+
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="mt-3">Cadastro de categoria</h2>
+      <div class="card-body">
+        <form action="/categories/save" method="POST">
+          <input
+            type="text"
+            class="form-control"
+            name="title"
+            placeholder="Defina a categoria"
+          />
+          <button class="btn btn-success mt-4">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include("../../partials/footer")%>
