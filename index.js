@@ -1,0 +1,44 @@
+const express = require("express");
+const app = express();
+const PORT = 3000;
+const connection = require("./database/database");
+
+// Importar Controller
+const categoriesController = require("./categories/CategoriesController");
+const articlesController = require("./articles/ArticlesController");
+
+// Importar Models
+const Article = require("./articles/Article");
+const Category = require("./categories/Category");
+
+// view engine
+app.set("view engine", "ejs");
+
+// Static
+app.use(express.static("public"));
+
+// parseamento
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+
+// Banco de dados
+connection
+  .authenticate()
+  .then(() => {
+    console.log("Conexão feita com sucesso");
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+
+app.use("/", categoriesController);
+app.use("/", articlesController);
+
+// rota
+app.get("/", (req, res) => {
+  res.render("index");
+});
+
+app.listen(PORT, () => {
+  console.log("Servidor rodando na PORT 3000");
+});
