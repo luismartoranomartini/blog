@@ -31,6 +31,7 @@ connection
     console.log(error);
   });
 
+// Middlewares
 app.use("/", categoriesController);
 app.use("/", articlesController);
 
