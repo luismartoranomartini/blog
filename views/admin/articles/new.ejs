@@ -1,0 +1,44 @@
+<%- include("../../partials/header")%> <%- include("../../partials/navbar")%>
+
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="mt-3">Novo artigo</h2>
+      <div class="card-body">
+        <form action="/articles/save" method="POST">
+          <input
+            type="text"
+            class="form-control"
+            name="title"
+            placeholder="Título do artigo"
+          />
+          <textarea
+            name="body"
+            id="article"
+            class="form-control"
+            placeholder="Escreva seu artigo aqui"
+          ></textarea>
+          <label for="">Categoria: </label>
+          <select name="category" id="" class="form-control">
+            <% categories.forEach((category) => { %>
+              <option value="<%= category.id %>"><%= category.title %></option>
+            <% }) %>
+          </select>
+          <button class="btn btn-success mt-4">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include("../../partials/footer") %>
+<script src="/tinymce/tinymce.min.js"></script>
+<script src="https://cdn.tiny.cloud/1/cgecf3qfe7fk6f8n9vghae7r5p2m44ly79yfs6urxxxgt3ro/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+  tinymce.init({
+    language: "pt_BR",
+    selector: "#article",
+    plugins:
+      "advlist autolink link image lists preview searchreplace wordcount fullscreen insertdatetime media save table emoticons",
+      licence_key: "cgecf3qfe7fk6f8n9vghae7r5p2m44ly79yfs6urxxxgt3ro" 
+  });
+</script>

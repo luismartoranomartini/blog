@@ -3,7 +3,7 @@ const app = express(); // instância
 const PORT = 3000;
 const connection = require("./database/database");
 const categoriesController = require("./categories/categoriesController");
-const articlesController = require("./articles/aticlesControllers");
+const articlesController = require("./articles/articlesControllers");
 
 const Article = require("./articles/articles");
 const Category = require("./categories/category");
