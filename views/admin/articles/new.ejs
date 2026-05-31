@@ -18,10 +18,11 @@
             class="form-control"
             placeholder="Escreva seu artigo aqui"
           ></textarea>
-          <label for="">Categoria: </label>
-          <select name="category" id="" class="form-control">
+          <label class="mt-3">Categoria: </label>
+          <select name="category" class="form-control">
             <% categories.forEach((category) => { %>
-              <option value="<%= category.id %>"><%= category.title %></option>
+              <option value="<%= category.id %>">
+                <%= category.title %></option>
             <% }) %>
           </select>
           <button class="btn btn-success mt-4">Cadastrar</button>
