@@ -1,0 +1,21 @@
+<nav class="navbar navbar-expand navbar-dark bg-primary">
+    <a href="/" class="navbar-brand">
+        Blog do Martini
+    </a>
+
+    <ul class="navbar-nav">
+
+        <li class="nav-item">
+            <a href="/admin/categories" class="nav-link">Home</a>
+        </li>
+
+        <% categories.forEach(category => { %>
+            
+            <li class="nav-item">
+                <a href="/category/<%= category.slug %>" class="nav-link"><%= category.title %></a>
+            </li>
+
+        <% }); %>
+
+    </ul>
+</nav>

@@ -1,6 +1,24 @@
 <%- include("partials/header") %>
+<%- include("partials/homenavbar") %>
+<body>
+    <div class="container">
+        <div class="jumbotron">
+            <h1 class="display">Seja Bem-vindo</h1>
+        </div>
+        <br>
+        <% articles.forEach(article => { %>
 
+            <div class="card">
+                <div class="card-header">
+                    <h2><%= article.title %></h2>
+                </div>
+                <div class="card-body">
+                   <a class="btn btn-success" href="/<%= article.slug %> ">Ler artigo</a>
+                </div>
+            </div>
+            <br>
+        <% }) %>
 
-    <h1>Seja bem-vindo ao Blog do Martini</h1>
-
+    </div>
+</body>
 <%- include("partials/footer") %>
