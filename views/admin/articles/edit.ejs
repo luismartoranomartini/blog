@@ -1,0 +1,63 @@
+<%- include("../../partials/header") %>
+<%- include("../../partials/navbar") %>
+
+<div class="container">
+  <div class="card mt-4">
+    <div class="card-header">
+      <h2>Editar artigo</h2>
+    </div>
+    <div class="card-body">
+      <form action="/articles/update" method="POST">
+        <input type="hidden" value="<%= article.id %>">
+        <input type="hidden" name="id" value="<%= article.id %>" />
+
+        <div class="mb-3">
+          <label>Título:</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            name="title" 
+            value="<%= article.title %>" 
+            placeholder="Título do artigo" 
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Conteúdo:</label>
+          <textarea 
+            name="body" 
+            id="article" 
+            class="form-control" 
+            placeholder="Escreva seu artigo aqui"
+          ><%- article.body %></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label>Categoria:</label>
+            <select name="category" class="form-control">
+            <% categories.forEach((category) => { %>
+            <option value="<%= category.id %>" 
+            <%= (category.id == article.categoryId) ? "selected" : "" %>>
+            <%= category.title %>
+            </option>
+            <% }) %>
+            </select>
+        </div>
+
+        <button class="btn btn-success">Atualizar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include("../../partials/footer") %>
+
+<script src="https://cdn.tiny.cloud/1/cgecf3qfe7fk6f8n9vghae7r5p2m44ly79yfs6urxxxgt3ro/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+  tinymce.init({
+    language: "pt_BR",
+    selector: "#article",
+    plugins: "advlist autolink link image lists preview searchreplace wordcount fullscreen insertdatetime media save table emoticons",
+    license_key: "cgecf3qfe7fk6f8n9vghae7r5p2m44ly79yfs6urxxxgt3ro"
+  });
+</script>
