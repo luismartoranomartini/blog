@@ -35,10 +35,11 @@ connection
 app.use("/", categoriesController);
 app.use("/", articlesController);
 
-// rota
+// Página principal
 app.get("/", (req, res) => {
   Article.findAll({
     order: [["id", "DESC"]],
+    limit: 4,
   }).then((articles) => {
     Category.findAll().then((categories) => {
       res.render("index", { articles: articles, categories: categories });
